@@ -146,7 +146,7 @@ svg.lights{display:block;width:100%;height:auto;filter:none}
 </style>
 </head>
 <body>
-<nav><button id="solo">Zähler</button><button id="sport">Badminton</button></nav>
+<nav><button id="sport">Badminton</button><button id="solo">Zähler</button></nav>
 <main>
 <div class="counter-area">
 <button id="plus" aria-label="Plus eins">+</button>
@@ -350,13 +350,13 @@ const courtView=$('court');
 let match=fresh(),historyStack=[],sportMode=false;
 try{
   const data=JSON.parse(localStorage.getItem('badminton-v1'));
-  if(data)({match,historyStack,sportMode}=data);
+  if(data)({match,historyStack}=data);
 }catch{}
 let hall=false,sound=false,elapsed=0,since=0,paused=false,durations=[],legacy=0;
 try{
   const prefs=JSON.parse(localStorage.getItem('board-prefs'));
   if(prefs){
-    ({hall,sound,elapsed,since,paused,durations=[],legacy=0}=prefs);
+    ({sound,elapsed,since,paused,durations=[],legacy=0}=prefs);
     if(!prefs.durations && match.games.length){
       durations=match.games.map(()=>null);
       legacy=elapsed+(since?Date.now()-since:0);
@@ -366,8 +366,8 @@ try{
   }
 }catch{}
 function persist(){
-  try{localStorage.setItem('board-prefs',JSON.stringify({hall,sound,elapsed,since,paused,durations,legacy}))}catch{}
-  try{localStorage.setItem('badminton-v1',JSON.stringify({match,historyStack,sportMode}))}catch{}
+  try{localStorage.setItem('board-prefs',JSON.stringify({sound,elapsed,since,paused,durations,legacy}))}catch{}
+  try{localStorage.setItem('badminton-v1',JSON.stringify({match,historyStack}))}catch{}
 }
 function lights(node,value){
   const patterns=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'];
@@ -569,7 +569,7 @@ function mode(sport){
 }
 $('solo').onclick=()=>mode(false);
 $('sport').onclick=()=>mode(true);
-mode(sportMode);
+mode(true);
 </script>
 </body>
 </html>
