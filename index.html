@@ -377,10 +377,14 @@ function lights(node,value){
     for(let row=0;row<11;row++)for(let col=0;col<(colon?1:6);col++){
       const segment=row===0?'a':row===5?'g':row===10?'d':col===0?(row<5?'f':'e'):col===5?(row<5?'b':'c'):'';
       if(colon ? row!==3&&row!==7 : !segment)continue;
-      const on=colon||patterns[digit].includes(segment)||((col===0||col===5)&&
-        ((row!==10&&patterns[digit].includes(col===0?(row===0?'f':'e'):(row===0?'b':'c')))||
-         (row!==0&&patterns[digit].includes(col===0?(row===5?'f':'e'):(row===5?'b':'c')))));
-      dots+='<circle cx="'+(x+col+0.5)+'" cy="'+(row+.5)+'" r=".465" fill="'+(on?'currentColor':'#08090b')+'"/>';
+      // Only the three horizontal rows share endpoints with vertical segments.
+      let on=colon||patterns[digit].includes(segment);
+      if(!on && row%5===0 && (col===0||col===5)){
+        const vertical=col===0?'fe':'bc';
+        on=(row<=5 && patterns[digit].includes(vertical[0])) ||
+           (row>=5 && patterns[digit].includes(vertical[1]));
+      }
+      if(on) dots+='<circle cx="'+(x+col+0.5)+'" cy="'+(row+.5)+'" r=".465" fill="currentColor"/>';
     }
     x+=colon?2:7;
   }
